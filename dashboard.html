@@ -496,6 +496,72 @@ const ENDPOINTS=[
   testPlaceholder:'8906247916759695608',
   usage:`curl -H "Authorization: Bearer $APEX_KEY" \\\n  "https://apex-web-api.vercel.app/api/v1/movies/moviebox/dl?id=8906247916759695608&api=<YOUR_API_KEY>"`
 },
+  {
+  id: 'mflix-search',
+  category: 'movie',
+  categoryLabel: 'Movie & TV',
+  name: 'MFlix · Search (K-Drama & Movies)',
+  method: 'GET',
+  path: '/api/v1/movies/mflix/search?q={query}&api=<YOUR_API_KEY>',
+  description: 'Searches K-Dramas, TV series, and movies on MFlix (mflixlk.com) and returns TMDB IDs and post URLs.',
+  testParam: 'q',
+  testPlaceholder: 'nine to six',
+  testPresets: [
+    { label: '📺 Search: Nine to Six', value: 'nine to six' },
+    { label: '📺 Search: New Recruit', value: 'new recruit' }
+  ],
+  usage: `curl -H "Authorization: Bearer $APEX_KEY" \\\n  "https://apex-web-api.vercel.app/api/v1/movies/mflix/search?q=nine+to+six&api=<YOUR_API_KEY>"`
+},
+{
+  id: 'mflix-info',
+  category: 'movie',
+  categoryLabel: 'Movie & TV',
+  name: 'MFlix · Info & Full Metadata',
+  method: 'GET',
+  path: '/api/v1/movies/mflix/info?url={url}&api=<YOUR_API_KEY>',
+  description: 'Fetches full metadata including rating, genres, cast, runtime, network, trailer, poster, and available episode count.',
+  testParam: 'url',
+  testPlaceholder: 'https://www.mflixlk.com/2026/11/Nine-to-six-2026.html',
+  testPresets: [
+    { label: '📺 Nine to Six (2026)', value: 'https://www.mflixlk.com/2026/11/Nine-to-six-2026.html' }
+  ],
+  usage: `curl -H "Authorization: Bearer $APEX_KEY" \\\n  "https://apex-web-api.vercel.app/api/v1/movies/mflix/info?url=https://www.mflixlk.com/2026/11/Nine-to-six-2026.html&api=<YOUR_API_KEY>"`
+},
+{
+  id: 'mflix-dl',
+  category: 'movie',
+  categoryLabel: 'Movie & TV',
+  name: 'MFlix · Direct DL & SRT Subtitles',
+  method: 'GET',
+  path: '/api/v1/movies/mflix/dl?url={url}&api=<YOUR_API_KEY>',
+  description: 'Extracts all episodes in order with direct Google Drive download links and auto-converted Sinhala .SRT subtitle download links (or pass ?sub=<vtt_url> to download .srt directly).',
+  testParam: 'url',
+  testPlaceholder: 'https://www.mflixlk.com/2026/11/Nine-to-six-2026.html',
+  guideHtml: `
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div class="guide-box">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-500 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded">📺 1. All Episodes & Subs</span>
+          <span class="text-[10px] font-mono" style="color:var(--t-txt-4)">Param: ?url=</span>
+        </div>
+        <p class="text-xs leading-relaxed" style="color:var(--t-txt-2)">Pass an MFlix post <code class="text-indigo-400">url</code> from Search. Returns ordered episodes with direct Google Drive links and <code class="text-emerald-500">srtDownloadUrl</code> links.</p>
+        <div class="endpoint-path mt-2 text-[11px]">https://www.mflixlk.com/2026/11/Nine-to-six-2026.html</div>
+      </div>
+      <div class="guide-box">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">📝 2. Direct .SRT Subtitle</span>
+          <span class="text-[10px] font-mono" style="color:var(--t-txt-4)">Param: ?sub=</span>
+        </div>
+        <p class="text-xs leading-relaxed" style="color:var(--t-txt-2)">Open any <code class="text-indigo-400">srtDownloadUrl</code> returned in the JSON to auto-convert VTT to standard <code class="text-emerald-500">.srt</code> and trigger instant download.</p>
+        <div class="endpoint-path mt-2 text-[11px]">/api/v1/movies/mflix/dl?sub=&lt;VTT_URL&gt;&amp;api=&lt;KEY&gt;</div>
+      </div>
+    </div>
+  `,
+  testPresets: [
+    { label: '📥 Nine to Six (All Episodes + Subs)', value: 'https://www.mflixlk.com/2026/11/Nine-to-six-2026.html' }
+  ],
+  usage: `# 1. Get all ordered episodes (Direct GDrive + .SRT Subtitle URLs):\ncurl -H "Authorization: Bearer $APEX_KEY" \\\n  "https://apex-web-api.vercel.app/api/v1/movies/mflix/dl?url=https://www.mflixlk.com/2026/11/Nine-to-six-2026.html&api=<YOUR_API_KEY>"\n\n# 2. Direct .SRT file download from srtDownloadUrl:\ncurl -OJ -H "Authorization: Bearer $APEX_KEY" \\\n  "https://apex-web-api.vercel.app/api/v1/movies/mflix/dl?sub=<VTT_URL>&name=Nine_to_Six_EP01&api=<YOUR_API_KEY>"`
+},
 {
   id:'nkiri-search',
   category:'movie',
